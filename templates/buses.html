@@ -1,0 +1,16 @@
+<link rel="stylesheet" href="/static/style.css">
+
+<h2>🚌 Bus Tickets</h2>
+
+<div class="container">
+{% for b in buses %}
+<div class="card">
+    <h2>🚌 {{b[0]}}</h2>
+    <p>Fare: ₹{{b[1]}}</p>
+
+    <a href="/book/bus/{{b[0]}}/{{b[1]}}">
+        <button>Book Seat</button>
+    </a>
+</div>
+{% endfor %}
+</div>

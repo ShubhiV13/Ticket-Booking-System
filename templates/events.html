@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Event Booking</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<h1 align="center">🎟️ Event Ticket Booking</h1>
+
+<div class="container">
+{% for e in events %}
+
+<div class="card">
+    <h2>{{e[0]}}</h2>
+    <p>Ticket Price: ₹{{e[1]}}</p>
+
+    <a href="/book/event/{{e[0]}}/{{e[1]}}">
+        <button>Book Now</button>
+    </a>
+</div>
+
+{% endfor %}
+</div>
+
+</body>
+</html>

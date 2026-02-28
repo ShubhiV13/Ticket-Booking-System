@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="navbar">
+TICKET BOOKING SYSTEM
+</div>
+
+<div class="container">
+
+{% for s in services %}
+<div class="card">
+
+<h2>{{s.name}}</h2>
+
+<a href="{{s.link}}">
+<button>Open</button>
+</a>
+
+</div>
+{% endfor %}
+
+</div>
+
+</body>
+</html>

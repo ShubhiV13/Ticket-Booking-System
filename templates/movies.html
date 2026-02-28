@@ -1,0 +1,17 @@
+<link rel="stylesheet" href="/static/style.css">
+
+<h2>🎬 Movies</h2>
+
+<div class="container">
+{% for m in movies %}
+<div class="card">
+    <h2>🎬 {{m[0]}}</h2>
+    <p>Price: ₹{{m[1]}}</p>
+
+    <a href="/book/movie/{{m[0]}}/{{m[1]}}">
+        <button>Book Ticket</button>
+    </a>
+</div>
+
+{% endfor %}
+</div>

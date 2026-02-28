@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Bookings</title>
+    <link rel="stylesheet" href="/static/style.css">
+
+    <style>
+        .booking-container{
+            width:90%;
+            margin:auto;
+            padding:30px;
+        }
+
+        .booking-title{
+            text-align:center;
+            font-size:32px;
+            margin-bottom:30px;
+            color:white;
+        }
+
+        .ticket-card{
+            background:white;
+            border-radius:12px;
+            padding:20px;
+            margin-bottom:20px;
+            box-shadow:0 5px 15px rgba(0,0,0,0.2);
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            transition:0.3s;
+        }
+
+        .ticket-card:hover{
+            transform:scale(1.02);
+        }
+
+        .ticket-info h3{
+            margin:0;
+            color:#2a5298;
+        }
+
+        .ticket-info p{
+            margin:5px 0;
+            color:#555;
+        }
+
+        .price-box{
+            text-align:right;
+        }
+
+        .price{
+            font-size:22px;
+            font-weight:bold;
+            color:#28a745;
+        }
+
+        .badge{
+            background:#2a5298;
+            color:white;
+            padding:5px 12px;
+            border-radius:20px;
+            font-size:12px;
+        }
+
+        .empty{
+            text-align:center;
+            color:white;
+            font-size:20px;
+            margin-top:50px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="booking-container">
+
+<h2 class="booking-title">🎟 My Bookings</h2>
+
+{% if data %}
+
+    {% for b in data %}
+    <div class="ticket-card">
+
+        <div class="ticket-info">
+            <span class="badge">{{b[2]|upper}}</span>
+
+            <h3>{{b[3]}}</h3>
+
+            <p>Seats Booked: <b>{{b[4]}}</b></p>
+            <p>Price per Ticket: ₹{{b[5]}}</p>
+        </div>
+
+        <div class="price-box">
+            <p>Total</p>
+            <div class="price">₹{{b[4]*b[5]}}</div>
+        </div>
+
+    </div>
+    {% endfor %}
+
+{% else %}
+    <div class="empty">
+        No bookings yet 😢
+    </div>
+{% endif %}
+
+</div>
+
+</body>
+</html>
